@@ -1,0 +1,400 @@
+/* ─────────────────────────────────────────
+   RESET & ROOT VARIABLES
+───────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --orange: #FF6B00;
+    --orange-light: #FFF0E5;
+    --orange-mid: #FFD6B3;
+    --bg: #F5F5F7;
+    --surface: #FFFFFF;
+    --text-primary: #1D1D1F;
+    --text-secondary: #6E6E73;
+    --text-done: #AEAEB2;
+    --border: #E5E5EA;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 4px 24px rgba(0, 0, 0, 0.07);
+    --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ─────────────────────────────────────────
+   BASE
+───────────────────────────────────────── */
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+    background-color: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 60px 20px 80px;
+}
+
+/* ─────────────────────────────────────────
+   CONTAINER
+───────────────────────────────────────── */
+
+.app {
+    width: 100%;
+    max-width: 480px;
+}
+
+/* ─────────────────────────────────────────
+   HEADER
+───────────────────────────────────────── */
+
+.header {
+    margin-bottom: 32px;
+}
+
+.header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+
+.header h1 {
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--text-primary);
+}
+
+.header h1 span {
+    color: var(--orange);
+}
+
+.task-count {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: var(--border);
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+.header-sub {
+    font-size: 15px;
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+/* ─────────────────────────────────────────
+   INPUT AREA
+───────────────────────────────────────── */
+
+.input-area {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 28px;
+}
+
+.input-wrap {
+    flex: 1;
+    position: relative;
+}
+
+.input-wrap input {
+    width: 100%;
+    padding: 14px 18px;
+    font-size: 15px;
+    font-family: inherit;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text-primary);
+    outline: none;
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.input-wrap input::placeholder {
+    color: var(--text-done);
+}
+
+.input-wrap input:focus {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.12);
+}
+
+.btn-add {
+    flex-shrink: 0;
+    width: 50px;
+    height: 50px;
+    border-radius: var(--radius-sm);
+    background: var(--orange);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-size: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+    box-shadow: 0 4px 12px rgba(255, 107, 0, 0.35);
+}
+
+.btn-add:hover {
+    background: #e05e00;
+    box-shadow: 0 6px 18px rgba(255, 107, 0, 0.45);
+}
+
+.btn-add:active {
+    transform: scale(0.94);
+}
+
+/* ─────────────────────────────────────────
+   FILTER TABS
+───────────────────────────────────────── */
+
+.filters {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 20px;
+}
+
+.filter-btn {
+    padding: 7px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: inherit;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    background: var(--border);
+    color: var(--text-secondary);
+    transition: background var(--transition), color var(--transition);
+}
+
+.filter-btn.active {
+    background: var(--orange);
+    color: #fff;
+}
+
+.filter-btn:hover:not(.active) {
+    background: var(--orange-mid);
+    color: var(--orange);
+}
+
+/* ─────────────────────────────────────────
+   TASK LIST
+───────────────────────────────────────── */
+
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    list-style: none;
+}
+
+/* ─────────────────────────────────────────
+   TASK ITEM
+───────────────────────────────────────── */
+
+.task-item {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: var(--shadow);
+    transition: transform var(--transition), opacity var(--transition);
+    animation: slideIn 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.task-item:hover {
+    transform: translateY(-1px);
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.task-item.removing {
+    animation: slideOut 0.22s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes slideOut {
+    to {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+}
+
+/* ─────────────────────────────────────────
+   CHECKBOX
+───────────────────────────────────────── */
+
+.checkbox {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color var(--transition), background var(--transition);
+}
+
+.checkbox:hover {
+    border-color: var(--orange);
+}
+
+.checkbox.checked {
+    background: var(--orange);
+    border-color: var(--orange);
+}
+
+.checkbox svg {
+    opacity: 0;
+    transform: scale(0.5);
+    transition: opacity var(--transition), transform var(--transition);
+}
+
+.checkbox.checked svg {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* ─────────────────────────────────────────
+   TASK TEXT
+───────────────────────────────────────── */
+
+.task-text {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--text-primary);
+    line-height: 1.4;
+    transition: color var(--transition);
+    word-break: break-word;
+}
+
+.task-item.done .task-text {
+    color: var(--text-done);
+    text-decoration: line-through;
+    text-decoration-color: var(--orange-mid);
+}
+
+/* ─────────────────────────────────────────
+   DELETE BUTTON
+───────────────────────────────────────── */
+
+.btn-delete {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-done);
+    opacity: 0;
+    transition: opacity var(--transition), background var(--transition), color var(--transition);
+}
+
+.task-item:hover .btn-delete {
+    opacity: 1;
+}
+
+.btn-delete:hover {
+    background: var(--orange-light);
+    color: var(--orange);
+}
+
+/* ─────────────────────────────────────────
+   EMPTY STATE
+───────────────────────────────────────── */
+
+.empty-state {
+    text-align: center;
+    padding: 56px 20px;
+    color: var(--text-secondary);
+    display: none;
+}
+
+.empty-state.visible {
+    display: block;
+}
+
+.empty-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+    display: block;
+}
+
+.empty-state p {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.empty-state span {
+    font-size: 13px;
+    color: var(--text-done);
+    display: block;
+    margin-top: 4px;
+}
+
+/* ─────────────────────────────────────────
+   FOOTER
+───────────────────────────────────────── */
+
+.footer {
+    margin-top: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.footer-count {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.btn-clear {
+    font-size: 13px;
+    font-family: inherit;
+    font-weight: 500;
+    color: var(--orange);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition);
+}
+
+.btn-clear.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.btn-clear:hover {
+    text-decoration: underline;
+}
